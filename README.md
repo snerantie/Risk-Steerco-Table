@@ -16,19 +16,42 @@ drive decisions rather than just report status.
 
 ## Contents
 
-Files will be added via pull request. See open / merged PRs for the latest
-template and generator script.
+```
+templates/
+  Risk_SteerCo_Action_Tracker.pptx   # The exec-ready template slide
+generators/
+  build_steerco_tracker.py           # Script that generates the .pptx
+```
+
+## The template
+
+Single landscape (16:9) slide containing one table with 9 columns:
+
+| # | Workstream | Initiative / Action | Owner | RAG | Trend | Due | Commentary & Next Steps | Exec Ask |
+
+- 16 pre-populated initiatives across the four workstreams.
+- Header row in Vodafone red, workstream colour-banding on body rows.
+- Legend at the bottom of the slide for RAG / Trend / Exec Ask.
+- Owner / RAG / Trend / Due / Commentary / Exec Ask are left blank for
+  exec input.
 
 ## How to use
 
-1. Download the latest `Risk_SteerCo_Action_Tracker.pptx` from this repo.
+1. Download `templates/Risk_SteerCo_Action_Tracker.pptx`.
 2. Open in PowerPoint (or Keynote / Google Slides).
-3. Fill in the blank columns (Owner, RAG, Trend, Due, Commentary, Exec Ask)
-   before each SteerCo.
+3. Fill in the blank columns before each SteerCo.
 4. Save a dated copy per meeting, e.g. `Risk_SteerCo_YYYY-MM-DD.pptx`.
 
 ## Regenerating the template
 
 The template is produced programmatically so structural changes stay in
-version control. See `generators/build_steerco_tracker.py` (added in the
-initial PR).
+version control.
+
+```bash
+pip install python-pptx
+python generators/build_steerco_tracker.py
+```
+
+Edit the `ROWS` list in `generators/build_steerco_tracker.py` to add,
+remove, or rename initiatives, then re-run to produce a fresh
+`Risk_SteerCo_Action_Tracker.pptx`.
